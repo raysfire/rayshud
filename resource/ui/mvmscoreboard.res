@@ -28,6 +28,31 @@
 		"fgcolor"			"TanLight"
 	}
 
+	"DifficultyContainer"
+	{
+		"ControlName"		"EditablePanel"
+		"fieldName"			"DifficultyContainer"
+		"xpos"				"c-265"
+		"ypos"				"c-39"
+		"wide"				"150"
+		"tall"				"14"
+		"visible"			"1"
+
+		"DifficultyValue"
+		{
+			"ControlName"	"CExLabel"
+			"fieldName"		"DifficultyValue"
+			"font"			"HudFontSmall"
+			"labelText"		"%difficultyvalue%"
+			"textAlignment"	"west"
+			"xpos"			"0"
+			"ypos"			"0"
+			"wide"			"150"
+			"tall"			"14"
+			"fgcolor"		"Gray"
+		}
+	}
+
 	"PlayerListBackground"
 	{
 		"ControlName"		"ScalableImagePanel"
