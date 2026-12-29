@@ -133,12 +133,24 @@ event HudSpyDisguiseFadeIn
 {
 	RunEvent HudSpyDisguiseChanged			0.0
 	Animate PlayerStatusSpyImage			Alpha		"255"				Linear 0.9	0.1
+
+	// In MvM, move the credits out of the disguise panel's corner, to above the canteen
+	Animate CurrencyStatusPanel				YPos		"r108"				Linear 0.0	0.15
+	Animate InWorldCurrencyPanel			YPos		"r87"				Linear 0.0	0.15
 }
 
 event HudSpyDisguiseFadeOut
 {
 	RunEvent HudSpyDisguiseChanged			0.0
+	RunEvent HudCreditsToCorner				0.0
 	Animate PlayerStatusSpyImage			Alpha		"0"					Linear 0.9	0.1
+}
+
+// The same positions as in hudlayout.res and hudmannvsmachinestatus.res
+event HudCreditsToCorner
+{
+	Animate CurrencyStatusPanel				YPos		"r45"				Linear 0.0	0.15
+	Animate InWorldCurrencyPanel			YPos		"r24"				Linear 0.0	0.15
 }
 
 event HudSpyDisguiseChanged
@@ -147,10 +159,17 @@ event HudSpyDisguiseChanged
 	Animate	PlayerStatusSpyOutlineImage		Position	"r155 r185"			Linear 0.0 0.2
 	Animate	PlayerStatusSpyOutlineImage		Size		"150 150"			Linear 0.0 0.2
 	
-	RunEvent HudSpyDisguiseHide				0.7
+	RunEvent HudSpyOutlineHide				0.7
 }
 
+// The game runs this one itself when the HUD resets, such as on a new map
 event HudSpyDisguiseHide
+{
+	RunEvent HudSpyOutlineHide				0.0
+	RunEvent HudCreditsToCorner				0.0
+}
+
+event HudSpyOutlineHide
 {
 	Animate PlayerStatusSpyOutlineImage		Position	"r185 r55"			Linear 0.0 0.2
 	Animate PlayerStatusSpyOutlineImage		Size		"55 55"				Linear 0.0 0.2
